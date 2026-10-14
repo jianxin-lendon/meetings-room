@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理后台 · 会议室管理系统</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="tabs" style="max-width:760px">
+        <button type="button" data-tab="approvals" class="active">预订审批</button>
+        <button type="button" data-tab="rooms">会议室管理</button>
+        <button type="button" data-tab="equipment">设备管理</button>
+        <button type="button" data-tab="users">用户管理</button>
+        <button type="button" data-tab="permissions">角色权限</button>
+        <button type="button" data-tab="audit">审计日志</button>
+      </div>
+      <div id="panel-host"><div class="loading">加载中...</div></div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

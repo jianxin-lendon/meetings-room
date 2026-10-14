@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通知中心 · 会议室管理系统</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="card">
+        <div class="card-head">
+          <h3>我的通知</h3>
+          <span class="spacer"></span>
+          <label class="check"><input type="checkbox" id="f-unread"> 仅看未读</label>
+          <button class="btn sm" id="btn-readall" type="button">全部标记已读</button>
+          <button class="btn sm" id="btn-test" type="button">发送测试通知</button>
+        </div>
+        <div class="card-body tight" id="notif-list"><div class="loading">加载中...</div></div>
+      </div>
+      <div class="pager" id="notif-pager"></div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/notifications.js"></script>
+</body>
+</html>

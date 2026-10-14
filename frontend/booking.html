@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线预订 · 会议室管理系统</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="split">
+        <div class="card">
+          <div class="card-head"><h3>预订会议室</h3><span class="spacer"></span><span class="muted" id="conflict-hint"></span></div>
+          <div class="card-body">
+            <div id="booking-alert"></div>
+            <form id="booking-form">
+              <fieldset>
+                <legend>时间与会议室</legend>
+                <div class="grid cols-2">
+                  <label class="field"><span>日期 <em>*</em></span><input type="date" id="b-date" required></label>
+                  <label class="field"><span>参会人数 <em>*</em></span><input type="number" id="b-attendees" min="1" value="4" required></label>
+                  <label class="field"><span>开始时间 <em>*</em></span><input type="time" id="b-start" step="900" value="09:00" required></label>
+                  <label class="field"><span>结束时间 <em>*</em></span><input type="time" id="b-end" step="900" value="10:00" required></label>
+                </div>
+                <div class="row mb-8">
+                  <button class="btn" type="button" id="btn-find-free">查询该时段空闲会议室</button>
+                  <span class="muted" id="free-hint">将按人数与设备需求筛选</span>
+                </div>
+                <label class="field mb-0"><span>会议室 <em>*</em></span><select id="b-room" required></select></label>
+                <div id="room-preview" class="mt-8"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>会议信息</legend>
+                <label class="field"><span>会议主题 <em>*</em></span><input id="b-title" maxlength="128" placeholder="如：Q4 产品规划评审" required></label>
+                <div class="grid cols-2">
+                  <label class="field"><span>会议用途</span><input id="b-purpose" maxlength="255" placeholder="如：跨部门评审"></label>
+                  <label class="field"><span>联系电话</span><input id="b-phone" placeholder="用于短信确认"></label>
+                </div>
+                <label class="field"><span>备注</span><textarea id="b-note" maxlength="255" placeholder="特殊需求，如需要提前开门、准备茶水"></textarea></label>
+              </fieldset>
+
+              <fieldset>
+                <legend>设备需求</legend>
+                <div id="equipment-picker" class="grid cols-3"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>通知与提醒</legend>
+                <div class="grid cols-2">
+                  <label class="field"><span>会前提醒</span>
+                    <select id="b-reminder">
+                      <option value="0">不提醒</option>
+                      <option value="5">提前 5 分钟</option>
+                      <option value="10">提前 10 分钟</option>
+                      <option value="15" selected>提前 15 分钟</option>
+                      <option value="30">提前 30 分钟</option>
+                      <option value="60">提前 1 小时</option>
+                      <option value="1440">提前 1 天</option>
+                    </select>
+                  </label>
+                  <div class="field"><span>确认通知方式</span>
+                    <label class="check"><input type="checkbox" id="ch-inapp" checked> 站内通知</label>
+                    <label class="check"><input type="checkbox" id="ch-email" checked> 邮件</label>
+                    <label class="check"><input type="checkbox" id="ch-sms"> 短信</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="row">
+                <button class="btn primary" type="submit" id="btn-submit">提交预订</button>
+                <button class="btn" type="reset" id="btn-reset">重置</button>
+                <span class="spacer"></span>
+                <span class="muted">提交后系统会立即检测时间冲突</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>该时段会议室状态</h3></div>
+            <div class="card-body" id="availability-preview"><div class="muted">选择会议室后显示当日时段占用情况。</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>预订须知</h3></div>
+            <div class="card-body">
+              <ul class="muted" style="padding-left:18px;margin:0">
+                <li>同一时段同一会议室只能有一条有效预订，系统实时校验冲突。</li>
+                <li>标记「需审批」的会议室提交后需管理员审批，审批结果会通知您。</li>
+                <li>访客账号的预订一律需要管理员审批。</li>
+                <li>会议开始前 <span id="hint-reminder">15</span> 分钟会发送提醒通知。</li>
+                <li>取消或修改预订后，系统会自动通知预订人与管理员。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/booking.js"></script>
+</body>
+</html>

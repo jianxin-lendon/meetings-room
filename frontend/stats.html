@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>统计与分析 · 会议室管理系统</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="card mb-16">
+        <div class="card-body">
+          <div class="inline-form">
+            <label class="field mb-0"><span>开始日期</span><input type="date" id="f-from"></label>
+            <label class="field mb-0"><span>结束日期</span><input type="date" id="f-to"></label>
+            <label class="field mb-0"><span>趋势粒度</span><select id="f-granularity">
+              <option value="day">按天</option>
+              <option value="week">按周</option>
+              <option value="month">按月</option>
+            </select></label>
+            <button class="btn primary" id="btn-refresh" type="button">刷新统计</button>
+            <span class="spacer"></span>
+            <button class="btn" data-range="7" type="button">近 7 天</button>
+            <button class="btn" data-range="30" type="button">近 30 天</button>
+            <button class="btn" data-range="90" type="button">近 90 天</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-4 mb-16" id="kpi-row"></div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-head"><h3>会议室使用率</h3><span class="spacer"></span><span class="muted" id="room-summary"></span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-rooms"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>高峰时段分布</h3><span class="spacer"></span><span class="muted" id="peak-summary"></span></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-peak"></canvas></div></div>
+        </div>
+      </div>
+
+      <div class="grid cols-2 mt-16">
+        <div class="card">
+          <div class="card-head"><h3>使用趋势</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-trend"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>预订状态分布</h3></div>
+          <div class="card-body">
+            <div class="chart-box" style="height:210px"><canvas id="chart-status"></canvas></div>
+            <div id="status-legend" class="row mt-8"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head"><h3>星期 / 时段热力图</h3><span class="spacer"></span><span class="muted">颜色越深表示该时段预订越集中</span></div>
+        <div class="card-body"><div class="heatmap" id="heatmap"></div></div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head"><h3>会议室利用率明细</h3></div>
+        <div class="card-body tight"><div class="table-wrap" id="room-table"></div></div>
+      </div>
+
+      <div class="grid cols-2 mt-16">
+        <div class="card">
+          <div class="card-head"><h3>设备使用与维护</h3></div>
+          <div class="card-body tight"><div class="table-wrap" id="equipment-table"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>部门使用情况</h3></div>
+          <div class="card-body"><div class="chart-box" style="height:220px"><canvas id="chart-dept"></canvas></div>
+            <div class="table-wrap mt-8" id="dept-table"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/stats.js"></script>
+</body>
+</html>

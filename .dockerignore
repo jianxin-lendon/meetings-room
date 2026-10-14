@@ -1,0 +1,30 @@
+# 构建上下文瘦身：镜像归档、虚拟环境、运行数据都不要发进去
+docker/
+.venv/
+var/
+docs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+backend/tests/
+
+# 数据库与本地配置
+*.db
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# VCS / 编辑器
+.git/
+.gitignore
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# 运行时残留
+pip-*/

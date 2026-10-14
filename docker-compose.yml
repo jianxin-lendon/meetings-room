@@ -1,0 +1,63 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mrms-db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?please set it in .env.prod}
+      MYSQL_DATABASE: meeting_room
+      MYSQL_USER: mrms
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?please set it in .env.prod}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 仅在数据卷为空时执行（字母序：schema.sql -> seed.sql）
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    ports:
+      - "127.0.0.1:3306:3306"
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: mrms:1.0.0
+    container_name: mrms-app
+    env_file: [.env.prod]
+    environment:
+      # web 可以随便加 worker 数，提醒交给下面的单实例服务
+      REMINDER_WORKER_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - var-data:/app/var
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  worker:
+    build: .
+    image: mrms:1.0.0
+    container_name: mrms-worker
+    env_file: [.env.prod]
+    environment:
+      REMINDER_WORKER_ENABLED: "false"
+    command: ["python", "scripts/worker.py"]
+    # 该容器不监听 8000，禁用镜像里继承的 HTTP 健康检查
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - var-data:/app/var
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  var-data:

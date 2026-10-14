@@ -1,0 +1,39 @@
+# --- virtual environment ---
+.venv/
+venv/
+env/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- stray temp dirs created by pip/ensurepip ---
+# (their DACL may resist cleanup inside a sandbox; ignore them regardless)
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+pip-*/
+
+# --- docker image archives (large binaries, do not commit) ---
+docker/images/*.tar
+docker/images/*.tar.gz
+
+# --- local runtime data (database, outbox, temp) ---
+var/
+*.db
+*.sqlite3
+
+# --- secrets / local config ---
+.env
+.env.prod
+.env.*.local
+!.env.example
+!.env.prod.example
+
+# --- editors / os ---
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

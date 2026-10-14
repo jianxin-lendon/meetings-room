@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页概览 · 会议室管理系统</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="grid cols-4 mb-16" id="kpi-row"></div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>会议室实时状态</h3>
+            <span class="spacer"></span>
+            <span class="muted" id="room-status-time"></span>
+            <button class="btn sm" id="btn-refresh-rooms" type="button">刷新</button>
+          </div>
+          <div class="card-body tight" id="room-status-list"><div class="loading">加载中...</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>空闲会议室快查</h3>
+            <span class="spacer"></span>
+            <a class="btn sm" href="booking.html">去预订</a>
+          </div>
+          <div class="card-body">
+            <div class="inline-form mb-16">
+              <label class="field mb-0" style="flex:1"><span>日期</span><input type="date" id="free-date"></label>
+              <label class="field mb-0"><span>开始</span><input type="time" id="free-start" value="09:00" step="900"></label>
+              <label class="field mb-0"><span>结束</span><input type="time" id="free-end" value="10:00" step="900"></label>
+              <label class="field mb-0"><span>最少人数</span><input type="number" id="free-capacity" min="1" value="1" style="width:88px"></label>
+              <button class="btn primary" id="btn-free-search" type="button">查询</button>
+            </div>
+            <div id="free-result" class="muted">选择时间后查询该时段可用的会议室。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-2 mt-16">
+        <div class="card">
+          <div class="card-head"><h3>今日会议日程</h3><span class="spacer"></span><span class="muted" id="today-label"></span></div>
+          <div class="card-body" id="today-schedule"><div class="loading">加载中...</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>我的近期预订</h3>
+            <span class="spacer"></span>
+            <a class="btn sm" href="my-bookings.html">全部预订</a>
+          </div>
+          <div class="card-body" id="my-upcoming"><div class="loading">加载中...</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

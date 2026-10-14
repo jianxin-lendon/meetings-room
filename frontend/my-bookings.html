@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的预订 · 会议室管理系统</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="card mb-16">
+        <div class="card-body">
+          <div class="inline-form">
+            <label class="field mb-0"><span>状态</span><select id="f-status">
+              <option value="">全部</option>
+              <option value="pending">待审批</option>
+              <option value="approved">已确认</option>
+              <option value="completed">已完成</option>
+              <option value="cancelled">已取消</option>
+              <option value="rejected">已拒绝</option>
+            </select></label>
+            <label class="field mb-0"><span>开始日期</span><input type="date" id="f-from"></label>
+            <label class="field mb-0"><span>结束日期</span><input type="date" id="f-to"></label>
+            <label class="field mb-0 grow"><span>关键字</span><input id="f-keyword" placeholder="主题 / 预订号"></label>
+            <label class="field mb-0"><span>范围</span><select id="f-scope">
+              <option value="mine">仅我的预订</option>
+              <option value="all">全部预订（管理员）</option>
+            </select></label>
+            <button class="btn primary" id="btn-search" type="button">查询</button>
+            <span class="spacer"></span>
+            <a class="btn" href="booking.html">新建预订</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>预订记录</h3><span class="spacer"></span><span class="muted" id="list-summary"></span></div>
+        <div class="card-body tight">
+          <div class="table-wrap" id="bookings-table"><div class="loading">加载中...</div></div>
+        </div>
+      </div>
+      <div class="pager" id="booking-pager"></div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/my-bookings.js"></script>
+</body>
+</html>
